@@ -57,6 +57,10 @@ remove_action( 'get_template_part_template-parts/modal-menu', 'tlal_slider_home_
 | `autoplay` | `5000`  | Delay in ms; `0` disables autoplay |
 | `order`    | `desc`  | `desc` shows newest first. `asc` takes the latest N and shows them oldest to newest |
 
+## Languages
+
+English is the default. Bundled Turkish translations load automatically when WordPress uses Turkish (`tr_TR`). The admin follows the user profile language when explicitly selected; otherwise it follows the site language in Settings → General. The public slider follows the site language.
+
 ## Caching
 
 If you use a page cache (WP Fastest Cache and similar), clear it after you install or update the plugin.

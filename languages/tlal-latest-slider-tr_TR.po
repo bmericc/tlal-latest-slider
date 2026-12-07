@@ -1,0 +1,40 @@
+msgid ""
+msgstr "Project-Id-Version: TLAL Latest Posts Slider 2.0.6\nReport-Msgid-Bugs-To: https://github.com/bmericc/tlal-latest-slider/issues\nPO-Revision-Date: 2026-12-07 12:30+0300\nLast-Translator: TLAL Latest Posts Slider\nLanguage-Team: Turkish\nLanguage: tr_TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "These settings apply to the automatic homepage slider in GeneratePress and Twenty Twenty. Shortcode settings are configured separately."
+msgstr "Bu ayarlar GeneratePress ve Twenty Twenty ana sayfasındaki otomatik slider için geçerlidir. Kısa kod ayarları ayrıca belirlenir."
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "All categories"
+msgstr "Tüm kategoriler"
+
+msgid "Only posts with a featured image in the selected category (including child categories) are shown."
+msgstr "Yalnızca seçilen kategorideki (alt kategoriler dahil), öne çıkan görseli olan yazılar gösterilir."
+
+msgid "Display order"
+msgstr "Sıralama yönü"
+
+msgid "Newest to oldest"
+msgstr "Yeniden eskiye"
+
+msgid "Oldest to newest"
+msgstr "Eskiden yeniye"
+
+msgid "The latest 5 posts from the selected category are selected; this option changes their display order by publication date. A slider filter defined in code can override these settings."
+msgstr "Seçilen kategorinin en son 5 yazısı alınır; bu seçenek yayın tarihine göre gösterim sırasını değiştirir. Kodla tanımlanan slider filtresi bu ayarları geçersiz kılabilir."
+
+msgid "Latest posts"
+msgstr "Son yazılar"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Next"
+msgstr "Sonraki"
+
+#, php-format
+msgid "Go to slide %d"
+msgstr "%d. slayta git"
+

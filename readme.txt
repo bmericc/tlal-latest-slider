@@ -4,7 +4,7 @@ Tags: slider, latest posts, carousel, featured image, generatepress
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,10 @@ Yes. All classes start with `tlal-` (for example `.tlal-slider`, `.tlal-slide__t
 1. The slider on the homepage, right below the header.
 
 == Changelog ==
+
+= 2.0.6 =
+* Use English source strings and bundle Turkish translations for the settings panel and slider accessibility labels.
+* Follow the WordPress locale (site language, or user profile language in admin).
 
 = 2.0.5 =
 * Use a white background for transparent images.

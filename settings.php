@@ -41,31 +41,31 @@ function tlal_slider_settings_page() {
 	?>
 	<div class="wrap">
 		<h1>TLAL Slider</h1>
-		<p><?php esc_html_e( 'Bu ayarlar GeneratePress ve Twenty Twenty ana sayfasındaki otomatik slider için geçerlidir. Kısa kod ayarları ayrıca belirlenir.', 'tlal-latest-slider' ); ?></p>
+		<p><?php esc_html_e( 'These settings apply to the automatic homepage slider in GeneratePress and Twenty Twenty. Shortcode settings are configured separately.', 'tlal-latest-slider' ); ?></p>
 		<?php settings_errors( 'tlal_slider_settings' ); ?>
 		<form action="options.php" method="post">
 			<?php settings_fields( 'tlal_slider_settings' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="tlal-slider-category"><?php esc_html_e( 'Kategori', 'tlal-latest-slider' ); ?></label></th>
+					<th scope="row"><label for="tlal-slider-category"><?php esc_html_e( 'Category', 'tlal-latest-slider' ); ?></label></th>
 					<td>
 						<select id="tlal-slider-category" name="tlal_slider_settings[category]" aria-describedby="tlal-slider-category-help">
-							<option value=""><?php esc_html_e( 'Tüm kategoriler', 'tlal-latest-slider' ); ?></option>
+							<option value=""><?php esc_html_e( 'All categories', 'tlal-latest-slider' ); ?></option>
 							<?php foreach ( $categories as $category ) : ?>
 								<option value="<?php echo esc_attr( $category->slug ); ?>" <?php selected( $settings['category'], $category->slug ); ?>><?php echo esc_html( $category->name ); ?></option>
 							<?php endforeach; ?>
 						</select>
-						<p class="description" id="tlal-slider-category-help"><?php esc_html_e( 'Yalnızca seçilen kategorideki (alt kategoriler dahil), öne çıkan görseli olan yazılar gösterilir.', 'tlal-latest-slider' ); ?></p>
+						<p class="description" id="tlal-slider-category-help"><?php esc_html_e( 'Only posts with a featured image in the selected category (including child categories) are shown.', 'tlal-latest-slider' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="tlal-slider-order"><?php esc_html_e( 'Sıralama yönü', 'tlal-latest-slider' ); ?></label></th>
+					<th scope="row"><label for="tlal-slider-order"><?php esc_html_e( 'Display order', 'tlal-latest-slider' ); ?></label></th>
 					<td>
 						<select id="tlal-slider-order" name="tlal_slider_settings[order]" aria-describedby="tlal-slider-order-help">
-							<option value="desc" <?php selected( $settings['order'], 'desc' ); ?>><?php esc_html_e( 'Yeniden eskiye', 'tlal-latest-slider' ); ?></option>
-							<option value="asc" <?php selected( $settings['order'], 'asc' ); ?>><?php esc_html_e( 'Eskiden yeniye', 'tlal-latest-slider' ); ?></option>
+							<option value="desc" <?php selected( $settings['order'], 'desc' ); ?>><?php esc_html_e( 'Newest to oldest', 'tlal-latest-slider' ); ?></option>
+							<option value="asc" <?php selected( $settings['order'], 'asc' ); ?>><?php esc_html_e( 'Oldest to newest', 'tlal-latest-slider' ); ?></option>
 						</select>
-						<p class="description" id="tlal-slider-order-help"><?php esc_html_e( 'Seçilen kategorinin en son 5 yazısı alınır; bu seçenek yayın tarihine göre gösterim sırasını değiştirir. Kodla tanımlanan slider filtresi bu ayarları geçersiz kılabilir.', 'tlal-latest-slider' ); ?></p>
+						<p class="description" id="tlal-slider-order-help"><?php esc_html_e( 'The latest 5 posts from the selected category are selected; this option changes their display order by publication date. A slider filter defined in code can override these settings.', 'tlal-latest-slider' ); ?></p>
 					</td>
 				</tr>
 			</table>

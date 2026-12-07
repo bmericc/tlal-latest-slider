@@ -3,7 +3,7 @@
  * Plugin Name:       TLAL Latest Posts Slider
  * Plugin URI:        https://github.com/bmericc/tlal-latest-slider
  * Description:       Lightweight single-slide (fade) slider of the latest blog posts, in the style of the Travelify featured slider. Shows automatically below the header on the homepage (GeneratePress and Twenty Twenty) and via the [tlal_slider] shortcode. No external libraries.
- * Version:           2.0.5
+ * Version:           2.0.6
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Bahri Meriç Canlı
@@ -11,13 +11,20 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       tlal-latest-slider
+ * Domain Path:       /languages
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const TLAL_SLIDER_VERSION = '2.0.5';
+const TLAL_SLIDER_VERSION = '2.0.6';
 
 require_once __DIR__ . '/settings.php';
+
+/** Register bundled translations using the active WordPress locale. */
+function tlal_slider_load_textdomain() {
+	load_plugin_textdomain( 'tlal-latest-slider', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'init', 'tlal_slider_load_textdomain' );
 
 /**
  * Render the slider markup.
