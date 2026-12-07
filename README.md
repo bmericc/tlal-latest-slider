@@ -23,9 +23,9 @@ Built for [Turkey Like A Local](https://www.turkeylikealocal.com/), which runs G
 
 ## Usage
 
-### Automatic (GeneratePress)
+### Automatic (GeneratePress and Twenty Twenty)
 
-On the homepage (page 1 only), the slider is placed right below `<header>` via the `generate_after_header` hook. It shows the latest 5 posts, oldest to newest. It is skipped on AMP requests.
+On the homepage (page 1 only), the slider is placed right below `<header>` via `generate_after_header` on GeneratePress or `get_template_part_template-parts/modal-menu` on Twenty Twenty. Child themes are supported. It shows the latest 5 posts, oldest to newest. It is skipped on AMP requests.
 
 To change the homepage settings, use a filter:
 
@@ -39,6 +39,7 @@ To turn off the automatic placement:
 
 ```php
 remove_action( 'generate_after_header', 'tlal_slider_home_output' );
+remove_action( 'get_template_part_template-parts/modal-menu', 'tlal_slider_home_output' );
 ```
 
 ### Shortcode

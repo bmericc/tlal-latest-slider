@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       TLAL Latest Posts Slider
  * Plugin URI:        https://github.com/bmericc/tlal-latest-slider
- * Description:       Lightweight single-slide (fade) slider of the latest blog posts, in the style of the Travelify featured slider. Shows automatically below the header on the homepage (GeneratePress) and via the [tlal_slider] shortcode. No external libraries.
- * Version:           2.0.3
+ * Description:       Lightweight single-slide (fade) slider of the latest blog posts, in the style of the Travelify featured slider. Shows automatically below the header on the homepage (GeneratePress and Twenty Twenty) and via the [tlal_slider] shortcode. No external libraries.
+ * Version:           2.0.4
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Bahri Meriç Canlı
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TLAL_SLIDER_VERSION = '2.0.3';
+const TLAL_SLIDER_VERSION = '2.0.4';
 
 /**
  * Render the slider markup.
@@ -58,8 +58,8 @@ function tlal_slider_render( $atts = [] ) {
 		$q->posts = array_reverse( $q->posts );
 	}
 
-	wp_enqueue_style( 'tlal-latest-slider' );
-	wp_enqueue_script( 'tlal-latest-slider' );
+	wp_enqueue_style( 'tlal-slider' );
+	wp_enqueue_script( 'tlal-slider' );
 
 	$total = count( $q->posts );
 	$i     = 0;
@@ -131,6 +131,17 @@ function tlal_slider_is_home_request() {
 }
 
 /**
+ * Theme-specific insertion point. get_template() also supports child themes.
+ */
+function tlal_slider_home_hook() {
+	$hooks = [
+		'generatepress' => 'generate_after_header',
+		'twentytwenty'  => 'get_template_part_template-parts/modal-menu',
+	];
+	return $hooks[ get_template() ] ?? '';
+}
+
+/**
  * Register assets, and enqueue them up front (CSS in <head>) wherever the
  * slider is known to appear. Enqueueing only from inside the render call
  * relies on WordPress printing "late" styles in the footer, which other
@@ -143,7 +154,8 @@ function tlal_slider_assets() {
 
 	$post     = get_post();
 	$has_code = is_singular() && $post && has_shortcode( $post->post_content, 'tlal_slider' );
-	$on_home  = 'generatepress' === get_template() && has_action( 'generate_after_header', 'tlal_slider_home_output' ) && tlal_slider_is_home_request();
+	$hook     = tlal_slider_home_hook();
+	$on_home  = $hook && false !== has_action( $hook, 'tlal_slider_home_output' ) && tlal_slider_is_home_request();
 
 	if ( $has_code || $on_home ) {
 		wp_enqueue_style( 'tlal-slider' );
@@ -153,13 +165,16 @@ function tlal_slider_assets() {
 add_action( 'wp_enqueue_scripts', 'tlal_slider_assets' );
 
 /**
- * Auto-insert on the homepage right below <header> (GeneratePress hook).
+ * Auto-insert below the header using the active theme's insertion point.
+ * Twenty Twenty loads its menu modal immediately after closing the header.
  */
 function tlal_slider_home_output() {
-	if ( ! tlal_slider_is_home_request() ) {
+	if ( current_action() !== tlal_slider_home_hook() || ! tlal_slider_is_home_request() ) {
 		return;
 	}
 	$atts = apply_filters( 'tlal_slider_home_atts', [ 'count' => 5, 'order' => 'asc' ] );
-	echo '<div class="tlal-slider-wrap grid-container">' . tlal_slider_render( $atts ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	$container = 'twentytwenty' === get_template() ? 'section-inner' : 'grid-container';
+	echo '<div class="tlal-slider-wrap ' . esc_attr( $container ) . '">' . tlal_slider_render( $atts ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
 add_action( 'generate_after_header', 'tlal_slider_home_output' );
+add_action( 'get_template_part_template-parts/modal-menu', 'tlal_slider_home_output' );

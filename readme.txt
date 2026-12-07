@@ -4,7 +4,7 @@ Tags: slider, latest posts, carousel, featured image, generatepress
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ The plugin is a few kilobytes of PHP, CSS and plain JavaScript. It does not load
 * Only posts with a featured image are used.
 * Respects "reduce motion". Hidden slides are marked `inert` and `aria-hidden`.
 * The first image loads with high priority and the rest lazily. Each image is preloaded before its turn.
-* On GeneratePress, the slider is added automatically below the header on the homepage. It works with any theme through the shortcode.
+* On GeneratePress and Twenty Twenty, the slider is added automatically below the header on the homepage. It works with any theme through the shortcode.
 
 **Shortcode**
 
@@ -36,9 +36,9 @@ The plugin is a few kilobytes of PHP, CSS and plain JavaScript. It does not load
 * `autoplay`: delay in milliseconds. `0` turns autoplay off. Default `5000`.
 * `order`: `desc` shows the newest first. `asc` takes the latest posts and shows them oldest to newest. Default `desc`.
 
-**Homepage placement (GeneratePress)**
+**Homepage placement (GeneratePress and Twenty Twenty)**
 
-On the first page of the homepage, the slider is printed right after `<header>` through the `generate_after_header` hook, showing the latest 5 posts oldest to newest. It is skipped on AMP requests.
+On the first page of the homepage, the slider is printed right after `<header>` through `generate_after_header` on GeneratePress or `get_template_part_template-parts/modal-menu` on Twenty Twenty, showing the latest 5 posts oldest to newest. It is skipped on AMP requests.
 
 Change the homepage settings with a filter:
 
@@ -48,20 +48,22 @@ Turn the automatic placement off:
 
 `remove_action( 'generate_after_header', 'tlal_slider_home_output' );`
 
+For Twenty Twenty, use `remove_action( 'get_template_part_template-parts/modal-menu', 'tlal_slider_home_output' );` instead.
+
 Development happens on [GitHub](https://github.com/bmericc/tlal-latest-slider).
 
 == Installation ==
 
 1. Upload the `tlal-latest-slider` folder to `/wp-content/plugins/`, or install it from the Plugins screen.
 2. Activate the plugin from the **Plugins** screen.
-3. On GeneratePress, the slider appears on the homepage automatically. With other themes, add the `[tlal_slider]` shortcode where you want it.
+3. On GeneratePress and Twenty Twenty, the slider appears on the homepage automatically. With other themes, add the `[tlal_slider]` shortcode where you want it.
 4. If you use a page cache plugin, clear the cache.
 
 == Frequently Asked Questions ==
 
 = Does it work without GeneratePress? =
 
-Yes. Automatic placement only happens on GeneratePress. With any other theme, use the `[tlal_slider]` shortcode in a page, a post or a Shortcode block.
+Yes. Automatic placement supports GeneratePress and Twenty Twenty, including child themes. With any other theme, use the `[tlal_slider]` shortcode in a page, a post or a Shortcode block.
 
 = Why are some of my posts missing? =
 
@@ -80,6 +82,11 @@ Yes. All classes start with `tlal-` (for example `.tlal-slider`, `.tlal-slide__t
 1. The slider on the homepage, right below the header.
 
 == Changelog ==
+
+= 2.0.4 =
+* Add automatic homepage placement for Twenty Twenty and its child themes.
+* Reset theme section padding inside the slider.
+* Fix asset handles when rendering a shortcode.
 
 = 2.0.3 =
 * Fix: the slider's CSS and JS were missing for logged-out visitors, so every slide was shown unstyled one below the other. Assets are now enqueued in the normal way on the homepage and on posts or pages that contain the shortcode, instead of only from inside the render call.
