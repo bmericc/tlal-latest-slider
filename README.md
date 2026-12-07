@@ -27,7 +27,9 @@ Built for [Turkey Like A Local](https://www.turkeylikealocal.com/), which runs G
 
 On the homepage (page 1 only), the slider is placed right below `<header>` via `generate_after_header` on GeneratePress or `get_template_part_template-parts/modal-menu` on Twenty Twenty. Child themes are supported. It shows the latest 5 posts, oldest to newest. It is skipped on AMP requests.
 
-To change the homepage settings, use a filter:
+Open **Settings → TLAL Slider** to select a category (or all categories) and the display order. The latest 5 posts with featured images are selected, then displayed newest to oldest or oldest to newest. Category selection includes child categories. These settings apply to automatic placement; shortcode attributes remain independent. Transparent images use a white background.
+
+To override the homepage settings in code, use a filter:
 
 ```php
 add_filter( 'tlal_slider_home_atts', function () {

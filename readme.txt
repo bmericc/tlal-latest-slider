@@ -4,7 +4,7 @@ Tags: slider, latest posts, carousel, featured image, generatepress
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,9 @@ The plugin is a few kilobytes of PHP, CSS and plain JavaScript. It does not load
 
 On the first page of the homepage, the slider is printed right after `<header>` through `generate_after_header` on GeneratePress or `get_template_part_template-parts/modal-menu` on Twenty Twenty, showing the latest 5 posts oldest to newest. It is skipped on AMP requests.
 
-Change the homepage settings with a filter:
+Choose a category and display order under **Settings → TLAL Slider**. The latest 5 posts are selected and displayed in the chosen direction. Child categories are included. These settings apply to automatic placement; shortcodes keep their own attributes.
+
+Override the homepage settings with a filter:
 
 `add_filter( 'tlal_slider_home_atts', function () { return [ 'count' => 6, 'order' => 'desc' ]; } );`
 
@@ -83,6 +85,10 @@ Yes. All classes start with `tlal-` (for example `.tlal-slider`, `.tlal-slide__t
 
 == Changelog ==
 
+= 2.0.5 =
+* Use a white background for transparent images.
+* Add Settings → TLAL Slider for homepage category and display order selection.
+
 = 2.0.4 =
 * Add automatic homepage placement for Twenty Twenty and its child themes.
 * Reset theme section padding inside the slider.
@@ -110,6 +116,9 @@ Yes. All classes start with `tlal-` (for example `.tlal-slider`, `.tlal-slide__t
 * First release: a three-card carousel of the latest posts.
 
 == Upgrade Notice ==
+
+= 2.0.5 =
+Adds homepage category/order settings and a white image background. Clear your page cache after updating.
 
 = 2.0.3 =
 Fixes the slider showing unstyled for logged-out visitors. Clear your page cache after updating.

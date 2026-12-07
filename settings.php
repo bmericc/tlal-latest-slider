@@ -1,0 +1,76 @@
+<?php
+/** Admin settings for the automatic homepage slider. */
+defined( 'ABSPATH' ) || exit;
+
+function tlal_slider_sanitize_settings( $input ) {
+	$input = is_array( $input ) ? $input : [];
+	$category = isset( $input['category'] ) && is_string( $input['category'] ) ? sanitize_title( $input['category'] ) : '';
+	if ( $category && ! get_term_by( 'slug', $category, 'category' ) ) {
+		$category = '';
+	}
+	return [
+		'category' => $category,
+		'order'    => isset( $input['order'] ) && in_array( $input['order'], [ 'asc', 'desc' ], true ) ? $input['order'] : 'asc',
+	];
+}
+
+function tlal_slider_get_settings() {
+	return tlal_slider_sanitize_settings( get_option( 'tlal_slider_settings', [] ) );
+}
+
+function tlal_slider_register_settings() {
+	register_setting( 'tlal_slider_settings', 'tlal_slider_settings', [
+		'type'              => 'array',
+		'sanitize_callback' => 'tlal_slider_sanitize_settings',
+		'default'           => [ 'category' => '', 'order' => 'asc' ],
+	] );
+}
+add_action( 'admin_init', 'tlal_slider_register_settings' );
+
+function tlal_slider_settings_menu() {
+	add_options_page( 'TLAL Slider', 'TLAL Slider', 'manage_options', 'tlal-slider', 'tlal_slider_settings_page' );
+}
+add_action( 'admin_menu', 'tlal_slider_settings_menu' );
+
+function tlal_slider_settings_page() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$settings = tlal_slider_get_settings();
+	$categories = get_categories( [ 'hide_empty' => false ] );
+	?>
+	<div class="wrap">
+		<h1>TLAL Slider</h1>
+		<p><?php esc_html_e( 'Bu ayarlar GeneratePress ve Twenty Twenty ana sayfasındaki otomatik slider için geçerlidir. Kısa kod ayarları ayrıca belirlenir.', 'tlal-latest-slider' ); ?></p>
+		<?php settings_errors( 'tlal_slider_settings' ); ?>
+		<form action="options.php" method="post">
+			<?php settings_fields( 'tlal_slider_settings' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="tlal-slider-category"><?php esc_html_e( 'Kategori', 'tlal-latest-slider' ); ?></label></th>
+					<td>
+						<select id="tlal-slider-category" name="tlal_slider_settings[category]" aria-describedby="tlal-slider-category-help">
+							<option value=""><?php esc_html_e( 'Tüm kategoriler', 'tlal-latest-slider' ); ?></option>
+							<?php foreach ( $categories as $category ) : ?>
+								<option value="<?php echo esc_attr( $category->slug ); ?>" <?php selected( $settings['category'], $category->slug ); ?>><?php echo esc_html( $category->name ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<p class="description" id="tlal-slider-category-help"><?php esc_html_e( 'Yalnızca seçilen kategorideki (alt kategoriler dahil), öne çıkan görseli olan yazılar gösterilir.', 'tlal-latest-slider' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="tlal-slider-order"><?php esc_html_e( 'Sıralama yönü', 'tlal-latest-slider' ); ?></label></th>
+					<td>
+						<select id="tlal-slider-order" name="tlal_slider_settings[order]" aria-describedby="tlal-slider-order-help">
+							<option value="desc" <?php selected( $settings['order'], 'desc' ); ?>><?php esc_html_e( 'Yeniden eskiye', 'tlal-latest-slider' ); ?></option>
+							<option value="asc" <?php selected( $settings['order'], 'asc' ); ?>><?php esc_html_e( 'Eskiden yeniye', 'tlal-latest-slider' ); ?></option>
+						</select>
+						<p class="description" id="tlal-slider-order-help"><?php esc_html_e( 'Seçilen kategorinin en son 5 yazısı alınır; bu seçenek yayın tarihine göre gösterim sırasını değiştirir. Kodla tanımlanan slider filtresi bu ayarları geçersiz kılabilir.', 'tlal-latest-slider' ); ?></p>
+					</td>
+				</tr>
+			</table>
+			<?php submit_button(); ?>
+		</form>
+	</div>
+	<?php
+}

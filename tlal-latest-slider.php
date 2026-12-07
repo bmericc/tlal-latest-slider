@@ -3,7 +3,7 @@
  * Plugin Name:       TLAL Latest Posts Slider
  * Plugin URI:        https://github.com/bmericc/tlal-latest-slider
  * Description:       Lightweight single-slide (fade) slider of the latest blog posts, in the style of the Travelify featured slider. Shows automatically below the header on the homepage (GeneratePress and Twenty Twenty) and via the [tlal_slider] shortcode. No external libraries.
- * Version:           2.0.4
+ * Version:           2.0.5
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Bahri Meriç Canlı
@@ -15,7 +15,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TLAL_SLIDER_VERSION = '2.0.4';
+const TLAL_SLIDER_VERSION = '2.0.5';
+
+require_once __DIR__ . '/settings.php';
 
 /**
  * Render the slider markup.
@@ -172,7 +174,8 @@ function tlal_slider_home_output() {
 	if ( current_action() !== tlal_slider_home_hook() || ! tlal_slider_is_home_request() ) {
 		return;
 	}
-	$atts = apply_filters( 'tlal_slider_home_atts', [ 'count' => 5, 'order' => 'asc' ] );
+	$settings = tlal_slider_get_settings();
+	$atts = apply_filters( 'tlal_slider_home_atts', array_merge( [ 'count' => 5 ], $settings ) );
 	$container = 'twentytwenty' === get_template() ? 'section-inner' : 'grid-container';
 	echo '<div class="tlal-slider-wrap ' . esc_attr( $container ) . '">' . tlal_slider_render( $atts ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
